@@ -12,7 +12,10 @@
       <div class="meta">
         <span>{{ course.instructor?.name || '讲师' }}</span>
         <span>{{ course.total_lessons }} 课时</span>
-        <span>评分 {{ course.rating.toFixed(1) }}</span>
+        <span class="rating">
+          <el-rate :model-value="course.rating" disabled size="small" />
+          <span class="rating-text">{{ course.rating.toFixed(1) }}</span>
+        </span>
       </div>
       <ProgressIndicator v-if="progress !== undefined" :percentage="progress" compact />
       <div class="footer">
@@ -76,6 +79,17 @@ p {
 .meta {
   color: #6b7280;
   font-size: 13px;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rating-text {
+  color: #f59e0b;
+  font-weight: 500;
 }
 
 .footer {
